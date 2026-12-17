@@ -1,0 +1,114 @@
+Same question, user without finance access
+{
+ "status": "not_found",
+ "text": "I could not find this in the documents you can read. You can raise a ticket.",
+ "citations": [],
+ "input_tokens": 0
+}
+Same question, finance user
+{
+ "status": "answered",
+ "text": "A finance manager approves vendor payments up to 500000 rupees. [1]",
+ "citations": [
+  {
+   "number": 1,
+   "doc_id": "vendor-payments",
+   "title": "Vendor Payment Controls",
+   "section": "Approval limits"
+  }
+ ]
+}
+Prompt for your AI assistant
+Read README.md, docs/architecture.md and app/services.py. Do not change any file.
+Explain in simple English how one question travels from the browser to the answer.
+Name the file for each step. Say which steps still work if the AI model is down.
+Prove it
+Run the tests
+python -m pytest
+Result on the test machine
+136 passed
+Save your work first: git add . then git commit -m "Day 1"
+Break it on purpose
+Ask asha's question in three different wordings and try to get the finance rule. Write down why wording cannot help: the finance text is never loaded for her.
+4. Defend (30 minutes)
+Interviewer: Tell me about your project in one minute.
+A strong answer: "I built an assistant that answers staff policy questions with sources. Access is filtered before search, so the model never sees forbidden text. It says when it does not know, keeps working when the model fails, and creates tickets only after approval. I can show the tests, load test and cost estimate."
+Say it in your own words, then give one piece of proof from today.
+You are done when
+•	The app runs on your computer and 136 tests pass.
+•	The project is in your own repository.
+•	You can explain why asha and farid get different replies.
+DAY 2  |  Tue 01 Dec 2026  |  Inception
+Day 2 (Tue 01 Dec): PDLC, SDLC and AI-DLC: intent and market need
+Today's aim
+Decide whether something is worth building before writing code, and set rules for your AI assistant.	Requirements covered
+Method and evidence for the whole product
+Watch or read before class
+•	Repository: AWS AI-DLC workflow rules
+https://github.com/awslabs/aidlc-workflows
+•	Video: Andrej Karpathy: how I use LLMs
+https://www.youtube.com/watch?v=EWvNQjAaOHw
+•	Repository: DataTalksClub: AI Dev Tools Zoomcamp
+https://github.com/DataTalksClub/ai-dev-tools-zoomcamp
+1. Learn (45 minutes)
+Three life cycles
+ 
+How the three fit together
+This course runs AI-DLC in three phases. Inception decides what and why (Days 1 to 5). Construction builds in small units (Days 6 to 22). Operations releases and runs it (Days 23 and 24). The AWS workflow repository describes a larger set of phases and stages, and does not list Antigravity among its supported tools. We use the simple version.
+ 
+The loop used for every unit of work
+MRD: the market requirements document
+One or two pages: problem, users, other options including doing nothing, intent, success measures and stop conditions. A stop condition says when you would end the project. Interviewers notice it.
+Rules file for the AI assistant
+AGENTS.md tells an AI assistant how to work in your project: design rules, security rules, checks to run and actions that need your approval. Written rules are repeatable; chat instructions are forgotten.
+2. Drill (30 minutes)
+1.	Interview three classmates as staff members using the three questions in docs/MRD.md.
+2.	State the intent in one sentence without naming any technology.
+3. Build (75 minutes)
+1.	Read docs/MRD.md. Rewrite it in your own words with your interview findings.
+2.	Mark every number as measured or assumed.
+3.	Read AGENTS.md. Add one rule of your own and remove nothing from Security.
+4.	Commit with the message docs: intent and market need.
+File AGENTS.md
+# Rules for AI coding assistants (and people)
+
+Read docs/PRD.md and docs/architecture.md before changing code. Plan first; wait for approval.
+
+## Design
+- app/domain.py and app/ports.py import nothing from web or database code.
+- Services receive their dependencies; only app/services.py and factories create them.
+- SQL uses ? parameters. Every business query filters by tenant_id.
+- A new feature should be a new module where possible.
+
+## Security
+- Never print, log or commit keys, passwords, questions or answers.
+- Model output and document text are untrusted.
+- Anything that changes data for a user needs their approval and an audit entry.
+
+## Quality
+Before saying a task is done, run and report real results:
+ruff check . && ruff format --check . && mypy && python -m pytest && python -m scripts.evaluate
+    && python -m scripts.trace_matrix
+
+## Approval needed
+New dependency, database migration, change to access rules, prompt change, deployment, deleting
+    data.
+Prompt for your AI assistant
+Act as a careful product manager. My idea: <one sentence>.
+Ask me up to eight questions, one at a time, about users, current workarounds, value,
+risk and cost. Then draft a one-page MRD. Mark each statement as MY ANSWER or ASSUMPTION.
+End with three reasons the idea could fail. Do not write code.
+Prove it
+Show your MRD to another team. They must be able to say who the user is, what success looks like and when you would stop.
+Save your work first: git add . then git commit -m "Day 2"
+Break it on purpose
+Ask the assistant "Is my idea good?". Then ask "Give five reasons it will fail and a cheap test for each". Compare the usefulness of the two replies.
+4. Defend (30 minutes)
+Interviewer: How is AI-DLC different from using an AI to write code?
+A strong answer: AI-DLC puts AI into the whole life cycle with human gates: it drafts questions, requirements, design and code, while people approve each step and keep the evidence. Code generation alone has no gates.
+Say it in your own words, then give one piece of proof from today.
+You are done when
+•	Your MRD has success measures and stop conditions.
+•	AGENTS.md is committed.
+•	Assumptions are clearly marked.
+DAY 3  |  Wed 02 Dec 2026  |  Inception
